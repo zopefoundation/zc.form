@@ -2,7 +2,7 @@
 # https://github.com/zopefoundation/meta/tree/master/src/zope/meta/pure-python
 [meta]
 template = "pure-python"
-commit-id = "f63da99d"
+commit-id = "80835424"
 
 [python]
 with-pypy = true
@@ -18,7 +18,7 @@ fail-under = 82.5
 
 [tox]
 additional-envlist = [
-    "py311-slim",
+    "py315-slim",
     ]
 testenv-additional = [
     "",
@@ -26,7 +26,6 @@ testenv-additional = [
     "[testenv:slim]",
     "extras = slimtest",
     ]
-use-flake8 = true
 
 [manifest]
 additional-rules = [
@@ -38,5 +37,8 @@ additional-rules = [
 
 [github-actions]
 additional-config = [
-    "- [\"3.11\",   \"py311-slim\"]",
+    "- [\"3.15\",   \"py315-slim\"]",
     ]
+
+[pypi]
+trusted-publishing = true

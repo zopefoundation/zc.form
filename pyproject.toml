@@ -7,6 +7,95 @@ requires = [
 ]
 build-backend = "setuptools.build_meta"
 
+[project]
+name = "zc.form"
+version = "3.1.dev0"
+description = "Extra browser widgets and alternative approaches for zope.formlib."
+license = "ZPL-2.1"
+classifiers = [
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Topic :: Internet :: WWW/HTTP",
+    "Framework :: Zope :: 3",
+]
+dynamic = ["readme"]
+requires-python = ">=3.11"
+authors = [
+    {name = "Zope Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+maintainers = [
+    {name = "Plone Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+dependencies = [
+    "pytz",
+    "zc.sourcefactory",
+    "zope.browserpage",
+    "zope.cachedescriptors",
+    "zope.catalog",
+    "zope.component >= 3.8",
+    "zope.exceptions",
+    "zope.formlib >= 4.0",
+    "zope.index",
+    "zope.interface",
+    "zope.publisher",
+    "zope.schema >= 3.6",
+    "zope.security",
+]
+keywords = [
+    "zope",
+    "formlib",
+    "form",
+    "widget",
+    "extra",
+]
+
+[project.optional-dependencies]
+mruwidget = [
+    "zope.annotation",
+    "BTrees",
+    "persistent",
+    "zc.resourcelibrary",
+]
+test = [
+    "zope.annotation",
+    "BTrees",
+    "persistent",
+    "zc.resourcelibrary",
+    "zope.app.appsetup",
+    "zope.app.principalannotation",
+    "zope.app.wsgi[testlayer] >= 5.2",
+    "zope.configuration",
+    "zope.container",
+    "zope.testing",
+    "zope.testrunner >= 6.4",
+    "zope.traversing",
+]
+slimtest = [
+    "zope.app.appsetup",
+    "zope.app.principalannotation",
+    "zope.app.wsgi[testlayer] >= 5.2",
+    "zope.configuration",
+    "zope.container",
+    "zope.testing",
+    "zope.testrunner >= 6.4",
+    "zope.traversing",
+]
+
+[project.urls]
+Source = "https://github.com/zopefoundation/zc.form"
+Issues = "https://github.com/zopefoundation/zc.form/issues"
+Changelog = "https://raw.githubusercontent.com/zopefoundation/zc.form/master/CHANGES.rst"
+
 [tool.coverage.run]
 branch = true
 source = ["zc.form"]
@@ -29,3 +118,11 @@ exclude_lines = [
 
 [tool.coverage.html]
 directory = "parts/htmlcov"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "CHANGES.rst", "src/zc/form/browser/combinationwidget.rst", "src/zc/form/browser/mruwidget.rst"]}
+
+[tool.zest-releaser]
+create-wheel = false
+extra-message = ""
+upload-pypi = false
